@@ -10,10 +10,18 @@
     "postinstall": "nuxt prepare"
   },
   "dependencies": {
+    "@prisma/adapter-pg": "^7.10.1",
+    "@prisma/client": "^7.10.1",
     "@tailwindcss/vite": "^4.3.5",
+    "dotenv": "^18.0.10",
     "nuxt": "^4.7.1",
+    "pg": "^8.23.1",
     "tailwindcss": "^4.3.5",
     "vue": "^3.5.46",
     "vue-router": "^5.5.3"
+  },
+  "devDependencies": {
+    "@types/pg": "^8.23.1",
+    "prisma": "^7.10.1"
   }
 }

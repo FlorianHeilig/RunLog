@@ -1,0 +1,49 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Run {
+  id         Int      @id @default(autoincrement())
+  date       DateTime @db.Date
+  distanceKM Float    @map("distance_km")
+  time       Int      @map("duree_minutes")
+  comment    String?
+  feeling    Int
+  createdAt  DateTime @default(now()) @map("created_at")
+
+  userId Int  @map("user_id")
+  user   User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  shoeId Int?  @map("shoe_id")
+  shoe   Shoe? @relation(fields: [shoeId], references: [id], onDelete: SetNull)
+
+  @@map("runs")
+}
+
+model User {
+  id    Int    @id @default(autoincrement())
+  first String
+  last  String
+  shoes Shoe[]
+  runs  Run[]
+
+  @@map("users")
+}
+
+model Shoe {
+  id       Int    @id @default(autoincrement())
+  brand    String
+  model    String
+  odometer Int
+
+  userId Int   @map("user_id")
+  user   User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  runs   Run[]
+
+  @@map("shoes")
+}
