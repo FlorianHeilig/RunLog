@@ -1,1 +1,65 @@
 @import "tailwindcss";
+
+@theme inline {
+  /* Fonds */
+  --color-background: var(--color-paper-100);
+  --color-surface: var(--color-paper-50);
+  --color-surface-hover: var(--color-paper-200);
+
+  /* Texte */
+  --color-foreground: var(--color-ink-900);
+  --color-muted: var(--color-ink-500);
+
+  /* Marque : actions principales */
+  --color-primary: var(--color-tartan-600);
+  --color-primary-hover: var(--color-tartan-700);
+  --color-primary-foreground: #ffffff;
+
+  /* Actions secondaires */
+  --color-secondary: var(--color-ink-900);
+  --color-secondary-hover: var(--color-ink-800);
+  --color-secondary-foreground: var(--color-paper-50);
+
+  /* Bordures */
+  --color-border: var(--color-paper-300);
+
+  /* États */
+  --color-success: #2f855a;
+  --color-warning: #b7791f;
+  --color-danger: #e0182d;
+}
+
+@theme {
+  /* Tartan — #C84B31 */
+  --color-tartan-50: #fdf3f0;
+  --color-tartan-100: #fbe3dc;
+  --color-tartan-200: #f6c4b6;
+  --color-tartan-300: #ee9c86;
+  --color-tartan-400: #e3725a;
+  --color-tartan-500: #d75a3f;
+  --color-tartan-600: #c84b31;
+  --color-tartan-700: #a63c26;
+  --color-tartan-800: #853121;
+  --color-tartan-900: #6b2a1e;
+  --color-tartan-950: #3b130c;
+
+  /* Encre — #1F2A44 */
+  --color-ink-50: #f3f5f9;
+  --color-ink-100: #e3e8f0;
+  --color-ink-200: #c7d0e0;
+  --color-ink-300: #9fadc6;
+  --color-ink-400: #7486a6;
+  --color-ink-500: #56688a;
+  --color-ink-600: #435373;
+  --color-ink-700: #36435e;
+  --color-ink-800: #2a354e;
+  --color-ink-900: #1f2a44;
+  --color-ink-950: #121a2d;
+
+  /* Papier — #FAF6F0 */
+  --color-paper-50: #fffdf9;
+  --color-paper-100: #faf6f0;
+  --color-paper-200: #f2ebe0;
+  --color-paper-300: #e6dccc;
+  --color-paper-400: #d3c5b0;
+}

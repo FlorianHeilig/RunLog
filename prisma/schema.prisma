@@ -39,7 +39,7 @@ model Shoe {
   id       Int    @id @default(autoincrement())
   brand    String
   model    String
-  odometer Int
+  odometer Float  @default(0)
 
   userId Int   @map("user_id")
   user   User  @relation(fields: [userId], references: [id], onDelete: Cascade)
