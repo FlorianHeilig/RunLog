@@ -10,10 +10,10 @@ datasource db {
 model Run {
   id         Int      @id @default(autoincrement())
   date       DateTime @db.Date
-  distanceKM Float    @map("distance_km")
+  distanceKm Float    @map("distance_km")
   time       Int      @map("duree_minutes")
   comment    String?
-  feeling    Int
+  feeling    Int      
   createdAt  DateTime @default(now()) @map("created_at")
 
   userId Int  @map("user_id")

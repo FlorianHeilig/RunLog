@@ -41,3 +41,5 @@ ALTER TABLE "runs" ADD CONSTRAINT "runs_shoe_id_fkey" FOREIGN KEY ("shoe_id") RE
 
 -- AddForeignKey
 ALTER TABLE "shoes" ADD CONSTRAINT "shoes_user_id_fkey" FOREIGN KEY ("user_id") REFERENCES "users"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+
+ALTER TABLE "runs" ADD CONSTRAINT "runs_feeling_range" CHECK ("feeling" BETWEEN 1 AND 5);
