@@ -7,7 +7,7 @@ datasource db {
   provider = "postgresql"
 }
 
-model Run {
+model run {
   id         Int      @id @default(autoincrement())
   date       DateTime @db.Date
   distanceKm Float    @map("distance_km")
@@ -17,33 +17,32 @@ model Run {
   createdAt  DateTime @default(now()) @map("created_at")
 
   userId Int  @map("user_id")
-  user   User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  user   user @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   shoeId Int?  @map("shoe_id")
-  shoe   Shoe? @relation(fields: [shoeId], references: [id], onDelete: SetNull)
+  shoe   shoe? @relation(fields: [shoeId], references: [id], onDelete: SetNull)
 
   @@map("runs")
 }
 
-model User {
+model user {
   id    Int    @id @default(autoincrement())
   first String
   last  String
-  shoes Shoe[]
-  runs  Run[]
+  shoes shoe[]
+  runs  run[]
 
   @@map("users")
 }
 
-model Shoe {
+model shoe {
   id       Int    @id @default(autoincrement())
   brand    String
   model    String
-  odometer Float  @default(0)
 
   userId Int   @map("user_id")
-  user   User  @relation(fields: [userId], references: [id], onDelete: Cascade)
-  runs   Run[]
+  user   user  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  runs   run[]
 
   @@map("shoes")
 }

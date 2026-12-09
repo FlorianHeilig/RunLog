@@ -21,7 +21,9 @@ async function main() {
     },
     include: { shoes: true },
   });
+
   const shoe = user.shoes[0];
+
   console.log("3. Utilisateur créé :", user.id, "/ paire :", shoe?.id);
   await prisma.run.createMany({
     data: [
@@ -38,7 +40,7 @@ async function main() {
         date: new Date("2026-12-03"),
         distanceKm: 6,
         time: 32,
-        feeling: 5,
+        feeling: 3,
         userId: user.id,
         shoeId: shoe.id,
         comment: "Fractionné 6 x 400 m",
