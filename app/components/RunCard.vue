@@ -1,15 +1,17 @@
 <template>
   <div
-    class="rounded-xl border border-border bg-surface p-5 shadow-sm transition"
+    class="min-w-80 rounded-xl border border-border bg-surface p-5 shadow-sm transition"
   >
     <p class="text-sm capitalize text-muted">{{ readableDate }}</p>
     <p class="my-2 text-3xl font-bold text-foreground">
       {{ run.distanceKm }} km
     </p>
     <p class="text-sm text-muted">
-      {{ run.time }} min ·
-      <span class="font-semibold text-primary">{{ pace }} /km</span> · ressenti
-      {{ run.feeling }}/10
+      {{ formatDuration(run.time) }} ·
+      <span class="font-semibold text-primary">{{ pace }} /km</span> · <span class="text-2xl">{{ '★'.repeat(run.feeling) }}</span>
+    </p>
+    <p v-if="run.shoe">
+      {{ run.shoe.brand }} - {{ run.shoe.model }}
     </p>
     <p v-if="run.comment" class="mt-2 text-sm italic text-muted">
       {{ run.comment }}
@@ -19,6 +21,7 @@
 
 <script setup lang="ts">
 import type { Run } from "#shared/types/run";
+import { formatDuration } from '~/utils/formatDuration'
 
 const props = defineProps<{ run: Run }>();
 

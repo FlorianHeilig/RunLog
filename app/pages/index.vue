@@ -13,7 +13,7 @@ const { data: runs } = await useFetch<Run[]>("/api/runs", {
   <p v-if="runs.length === 0" class="text-muted">
     Aucune sortie pour l'instant.
   </p>
-  <div class="grid max-w-3xl gap-4 sm:grid-cols-2">
+  <div class="flex w-full max-w-3xl gap-4">
     <RunCard v-for="run in runs" :key="run.id" :run="run" />
   </div>
 </template>
