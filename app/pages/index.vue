@@ -7,13 +7,12 @@ const { data: runs } = await useFetch<Run[]>("/api/runs", {
 </script>
 
 <template>
-  <h1 class="mb-6 text-2xl font-bold text-foreground">
-    Run<span class="text-primary">Log</span>
-  </h1>
-  <p v-if="runs.length === 0" class="text-muted">
-    Aucune sortie pour l'instant.
-  </p>
-  <div class="flex w-full max-w-3xl gap-4">
-    <RunCard v-for="run in runs" :key="run.id" :run="run" />
+  <div class="p-8">
+    <p v-if="runs.length === 0" class="text-muted">
+      Aucune sortie pour l'instant.
+    </p>
+    <div class="flex w-full max-w-3xl gap-4">
+      <RunCard v-for="run in runs" :key="run.id" :run="run" />
+    </div>
   </div>
 </template>
