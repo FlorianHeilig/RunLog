@@ -8,6 +8,7 @@ export function toRun(run: RunRow & {shoe?: ShoeRow | null}): Run{
         distanceKm: run.distanceKm,
         time: run.time,
         feeling: run.feeling,
+        category: run.category,
         comment: run.comment,
         shoe: run.shoe
             ?{id: run.shoe.id, brand: run.shoe.brand, model: run.shoe.model}

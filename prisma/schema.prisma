@@ -7,42 +7,48 @@ datasource db {
   provider = "postgresql"
 }
 
-model run {
-  id         Int      @id @default(autoincrement())
-  date       DateTime @db.Date
-  distanceKm Float    @map("distance_km")
-  time       Int      @map("duree_minutes")
+enum RunCategory {
+  ROAD @map("road")
+  TRAIL @map("trail")
+}
+
+model Run {
+  id         Int         @id @default(autoincrement())
+  date       DateTime    @db.Date
+  distanceKm Float       @map("distance_km")
+  time       Int         @map("duree_minutes")
+  category   RunCategory @default(ROAD)
   comment    String?
   feeling    Int      
   createdAt  DateTime @default(now()) @map("created_at")
 
   userId Int  @map("user_id")
-  user   user @relation(fields: [userId], references: [id], onDelete: Cascade)
+  user   User @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   shoeId Int?  @map("shoe_id")
-  shoe   shoe? @relation(fields: [shoeId], references: [id], onDelete: SetNull)
+  shoe   Shoe? @relation(fields: [shoeId], references: [id], onDelete: SetNull)
 
   @@map("runs")
 }
 
-model user {
+model User {
   id    Int    @id @default(autoincrement())
   first String
   last  String
-  shoes shoe[]
-  runs  run[]
+  shoes Shoe[]
+  runs  Run[]
 
   @@map("users")
 }
 
-model shoe {
+model Shoe {
   id       Int    @id @default(autoincrement())
   brand    String
   model    String
 
   userId Int   @map("user_id")
-  user   user  @relation(fields: [userId], references: [id], onDelete: Cascade)
-  runs   run[]
+  user   User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  runs   Run[]
 
   @@map("shoes")
 }
