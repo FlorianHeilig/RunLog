@@ -4,7 +4,7 @@
       <input id="run-date" v-model="form.date" type="date" required class="rounded-lg border border-border p-2" />
   
       <label for="run-category" class="text-sm text-muted">Catégorie</label>
-      <select id="run-category" v-model="form.category" class="rounded-lg border border-border p-2">
+      <select id="run-category" v-model="form.category" class="rounded-lg border border-border p-2 cursor-pointer">
         <option v-for="(label, value) in RUN_CATEGORIES" :key="value" :value="value">{{ label }}</option>
       </select>
   
